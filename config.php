@@ -219,6 +219,7 @@ $sponsors = [
     ['name' => 'Pentagon Networks',       'url' => 'https://pentagon.net',           'since' => '2026-08'],
     ['name' => 'Hanobox e.K.',            'url' => 'https://hanobox.de',             'since' => '2026-10'],
     ['name' => 'Innovarro Group Limited', 'url' => 'https://innovarro.com',          'since' => '2026-10'],
+    ['name' => 'NetDesk Plus',            'url' => 'https://netdesk.ca',             'since' => '2026-12'],	
 ];
 
 $sponsors_section = [
