@@ -1,0 +1,1298 @@
+{
+    "format": "itflow-ticket-templates",
+    "version": 1,
+    "exported_at": "2026-12-11T23:10:26+00:00",
+    "templates": [
+        {
+            "name": "Hosted ITFlow - new instance",
+            "description": "A hosted ITFlow sign-up from itflow.org, from its first invoice being paid to handing it over. The website raises it On Hold, waiting on that invoice, with the fill-ins answered.",
+            "subject": "Hosted ITFlow: [Client] - [Hostname]",
+            "details": "<p>Hosted ITFlow for [Client] at <strong>[Hostname]</strong> - [Agents] agents in [Region], [Monthly] a month. Time zone [Time zone].</p>",
+            "category": {
+                "name": "Onboard Hosting",
+                "color": "#0d6efd",
+                "icon": "fa-cloud",
+                "description": "A new hosted ITFlow instance, from sign-up to handover"
+            },
+            "priority": "High",
+            "billable": false,
+            "due_hours": 0,
+            "tags": [],
+            "tasks": [
+                {
+                    "name": "Check the details - reply with Hosting: Confirm the details if anything needs changing",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "First invoice paid - the ticket comes off hold by itself, with a note",
+                    "estimate": 0,
+                    "when": null
+                },
+                {
+                    "name": "Tell them it's under way - canned response Hosting: Payment received",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Jabali: make their account on the ITFlow Hosted package, with SSH access (PHP exec allowed)",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "Jabali: add [Hostname] as a domain - mail none, DNS not managed there",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "DNS: add the A record for [Hostname] on the itflow.app DNS server",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Address",
+                        "value": "Our domain"
+                    }
+                },
+                {
+                    "name": "DNS: send them the A record for [Hostname] - canned response Hosting: DNS record to add",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Address",
+                        "value": "Their own domain"
+                    }
+                },
+                {
+                    "name": "Jabali: issue the SSL certificate once [Hostname] resolves to the server",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Jabali: make the database and its user - note the name, user and password",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Managed Instances: New Instance for [Client] - [Hostname], [Agents] seats, automatic updates - copy its setup command",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "SSH as their account: git clone https://github.com/itflow-org/itflow.git into [Hostname]'s empty site folder",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Run the setup command there - our setup admin instead of their contact, add --timezone=[Time zone] - and save the password and backup key it shows on their client in our ITFlow",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "Jabali: add the cron job the installer printed - every minute",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Check it checks in on Managed Instances",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Sign in and look it over - company, time zone, Cron is running - leave mail for them",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "Invite [Contact] as an Administrator - Make the invite link",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Send the invite link - canned response Hosting: Your ITFlow is ready",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "Once they have signed in, archive our setup admin",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Wrap up - canned response Hosting: All set",
+                    "estimate": 2,
+                    "when": null
+                }
+            ],
+            "fill_ins": [
+                {
+                    "name": "Hostname",
+                    "type": "text",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "Where it will be - acme.itflow.app, or itflow.acme.com on their own domain"
+                },
+                {
+                    "name": "Address",
+                    "type": "list",
+                    "options": [
+                        "Our domain",
+                        "Their own domain"
+                    ],
+                    "required": true,
+                    "client": true,
+                    "help": "Our domain: a name on itflow.app, and we add the DNS record. Their own domain: they point it at the server."
+                },
+                {
+                    "name": "Region",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "The server it goes on - us-east02"
+                },
+                {
+                    "name": "Agents",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "The seat limit to set on Managed Instances"
+                },
+                {
+                    "name": "Monthly",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "What the recurring invoice comes to"
+                },
+                {
+                    "name": "Time zone",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "From their browser - America/New_York"
+                }
+            ],
+            "portal": null
+        },
+        {
+            "name": "Sponsorship - new sponsor",
+            "description": "A sponsorship from itflow.org, from its first invoice being paid to their perks being live. The website raises it On Hold, waiting on that invoice, with the fill-ins answered.",
+            "subject": "Sponsorship: [Client] - [Tier]",
+            "details": "<p>[Client] sponsors ITFlow as a <strong>[Tier]</strong>, [Monthly] a month - shown as [Shown as].</p>",
+            "category": {
+                "name": "Onboard Sponsor",
+                "color": "#d63384",
+                "icon": "fa-hand-holding-heart",
+                "description": "A new sponsor, from sign-up to their perks being live"
+            },
+            "priority": "Medium",
+            "billable": false,
+            "due_hours": 0,
+            "tags": [],
+            "tasks": [
+                {
+                    "name": "First invoice paid - the ticket comes off hold by itself, with a note",
+                    "estimate": 0,
+                    "when": null
+                },
+                {
+                    "name": "Thank [Contact] - canned response Sponsor: Thank you",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Make their white-label key and send it - canned response Sponsor: Your white-label key",
+                    "estimate": 5,
+                    "when": {
+                        "fill_in": "White label",
+                        "value": "Yes"
+                    }
+                },
+                {
+                    "name": "Tickets > Recurring: a yearly one for [Client] from Sponsorship - white-label key renewal, starting two weeks before the key runs out",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "White label",
+                        "value": "Yes"
+                    }
+                },
+                {
+                    "name": "Ask for their logo - canned response Sponsor: Send us your logo",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Logo",
+                        "value": "Yes"
+                    }
+                },
+                {
+                    "name": "Add [Shown as] to $sponsors in the website's config.php",
+                    "estimate": 5,
+                    "when": {
+                        "fill_in": "Anonymous",
+                        "value": "No"
+                    }
+                },
+                {
+                    "name": "Forum: give the heart to [Forum users]",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Wrap up - canned response Sponsor: You're live",
+                    "estimate": 2,
+                    "when": null
+                }
+            ],
+            "fill_ins": [
+                {
+                    "name": "Tier",
+                    "type": "text",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "Supporter, Sponsor or Premier Sponsor"
+                },
+                {
+                    "name": "Monthly",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "What the recurring invoice comes to"
+                },
+                {
+                    "name": "Shown as",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "The name on itflow.org - Anonymous when they asked not to be shown"
+                },
+                {
+                    "name": "Website",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "Where their name or logo links to"
+                },
+                {
+                    "name": "Forum users",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "Forum usernames that get the heart"
+                },
+                {
+                    "name": "Anonymous",
+                    "type": "yesno",
+                    "options": [],
+                    "required": false,
+                    "client": false,
+                    "help": "Yes: nothing on itflow.org"
+                },
+                {
+                    "name": "White label",
+                    "type": "yesno",
+                    "options": [],
+                    "required": false,
+                    "client": false,
+                    "help": "Yes: their tier includes a white-label key"
+                },
+                {
+                    "name": "Logo",
+                    "type": "yesno",
+                    "options": [],
+                    "required": false,
+                    "client": false,
+                    "help": "Yes: their tier shows a logo on itflow.org"
+                }
+            ],
+            "portal": null
+        },
+        {
+            "name": "Hosted ITFlow - change agents",
+            "description": "A hosted customer wants more or fewer agents. Raise it by hand on their client with the new number and what they will pay.",
+            "subject": "Hosted ITFlow: [Client] - [Agents] agents",
+            "details": "<p>[Client] wants <strong>[Agents]</strong> agents on [Hostname] - [Monthly] a month from the next invoice.</p>",
+            "category": {
+                "name": "Hosting",
+                "color": "#0a58ca",
+                "icon": "fa-server",
+                "description": "A hosted ITFlow after onboarding - agents, overdue invoices, cancelling, moving in, a new address, restores"
+            },
+            "priority": "Medium",
+            "billable": false,
+            "due_hours": 0,
+            "tags": [],
+            "tasks": [
+                {
+                    "name": "Managed Instances: check [Hostname]'s agents in use - when they have more than [Agents], ask [Contact] which to archive first",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Managed Instances: Edit [Hostname] - Seat limit [Agents]",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Recurring invoice: Extra agent quantity for [Agents] agents, less the ones Hosted ITFlow includes - so it comes to [Monthly]",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Tell them - canned response Hosting: Agents changed",
+                    "estimate": 2,
+                    "when": null
+                }
+            ],
+            "fill_ins": [
+                {
+                    "name": "Hostname",
+                    "type": "text",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "Their ITFlow - acme.itflow.app, or itflow.acme.com on their own domain"
+                },
+                {
+                    "name": "Agents",
+                    "type": "text",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "The new seat limit"
+                },
+                {
+                    "name": "Monthly",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "What the recurring invoice comes to with them"
+                }
+            ],
+            "portal": null
+        },
+        {
+            "name": "Hosted ITFlow - overdue",
+            "description": "A hosted invoice is overdue. Unpaid 14 days after it was due, the instance is suspended until it is paid, as the terms say.",
+            "subject": "Hosted ITFlow: [Client] - [Invoice] overdue",
+            "details": "<p>Invoice <strong>[Invoice]</strong> for [Client]'s hosted ITFlow at [Hostname] is overdue. Still unpaid on [Suspend on], it is suspended until it is paid.</p>",
+            "category": {
+                "name": "Hosting",
+                "color": "#0a58ca",
+                "icon": "fa-server",
+                "description": "A hosted ITFlow after onboarding - agents, overdue invoices, cancelling, moving in, a new address, restores"
+            },
+            "priority": "Medium",
+            "billable": false,
+            "due_hours": 0,
+            "tags": [],
+            "tasks": [
+                {
+                    "name": "Remind them - canned response Hosting: Invoice overdue",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "[Suspend on], still unpaid: Managed Instances: Edit [Hostname] - Message: Suspended - an invoice is overdue. Pay it in our client portal and it comes straight back.",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Then Suspend it - canned response Hosting: Suspended",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Once it is paid: Make it active - canned response Hosting: Back on",
+                    "estimate": 2,
+                    "when": null
+                }
+            ],
+            "fill_ins": [
+                {
+                    "name": "Hostname",
+                    "type": "text",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "Their ITFlow - acme.itflow.app, or itflow.acme.com on their own domain"
+                },
+                {
+                    "name": "Invoice",
+                    "type": "text",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "Its number - INV-123"
+                },
+                {
+                    "name": "Suspend on",
+                    "type": "date",
+                    "options": [],
+                    "required": true,
+                    "client": false,
+                    "help": "14 days after it was due"
+                }
+            ],
+            "portal": null
+        },
+        {
+            "name": "Hosted ITFlow - cancellation",
+            "description": "A hosted customer cancels. It runs to the end of the month they paid for, is read-only for 30 days so they can take a backup, then it and its backups are deleted.",
+            "subject": "Hosted ITFlow: [Client] - [Hostname] cancelled",
+            "details": "<p>[Client] has cancelled hosted ITFlow at <strong>[Hostname]</strong>. It runs to [Ends on], is read-only until [Removed on], and then it and its backups are deleted.</p>",
+            "category": {
+                "name": "Hosting",
+                "color": "#0a58ca",
+                "icon": "fa-server",
+                "description": "A hosted ITFlow after onboarding - agents, overdue invoices, cancelling, moving in, a new address, restores"
+            },
+            "priority": "Medium",
+            "billable": false,
+            "due_hours": 0,
+            "tags": [],
+            "tasks": [
+                {
+                    "name": "Recurring invoice: Pause it, so nothing is invoiced after [Ends on]",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Confirm it - canned response Hosting: Cancellation confirmed",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "[Ends on]: Managed Instances: Edit [Hostname] - Message: This ITFlow has been cancelled. Download your backup from Admin > Backup before [Removed on].",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Then Make it read-only",
+                    "estimate": 1,
+                    "when": null
+                },
+                {
+                    "name": "If they ask us for it: Sign In as Support, download the latest Full Backup and share it - canned response Hosting: Your final backup",
+                    "estimate": 10,
+                    "when": null
+                },
+                {
+                    "name": "[Removed on]: Managed Instances: Remove [Hostname]",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Jabali: delete their account - its site, database, cron job and backups go with it",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "DNS: take the A record for [Hostname] off the itflow.app DNS server",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Address",
+                        "value": "Our domain"
+                    }
+                },
+                {
+                    "name": "Archive [Client], unless they still sponsor or have anything else with us",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Wrap up - canned response Hosting: Removed",
+                    "estimate": 2,
+                    "when": null
+                }
+            ],
+            "fill_ins": [
+                {
+                    "name": "Hostname",
+                    "type": "text",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "Their ITFlow - acme.itflow.app, or itflow.acme.com on their own domain"
+                },
+                {
+                    "name": "Address",
+                    "type": "list",
+                    "options": [
+                        "Our domain",
+                        "Their own domain"
+                    ],
+                    "required": true,
+                    "client": false,
+                    "help": "Our domain: a name on itflow.app, our DNS record. Their own domain: their DNS record."
+                },
+                {
+                    "name": "Ends on",
+                    "type": "date",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "The end of the month they have paid for"
+                },
+                {
+                    "name": "Removed on",
+                    "type": "date",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "30 days after it ends"
+                }
+            ],
+            "portal": null
+        },
+        {
+            "name": "Hosted ITFlow - move in",
+            "description": "A customer who runs their own ITFlow moves it to us: a new instance, then their backup restored over it. Raise it by hand on their client - for an itflow.org sign-up, once its first invoice is paid, and resolve the sign-up's ticket.",
+            "subject": "Hosted ITFlow: [Client] - moving in to [Hostname]",
+            "details": "<p>[Client] is moving their own ITFlow to us at <strong>[Hostname]</strong> - [Agents] agents in [Region], [Monthly] a month.</p>",
+            "category": {
+                "name": "Hosting",
+                "color": "#0a58ca",
+                "icon": "fa-server",
+                "description": "A hosted ITFlow after onboarding - agents, overdue invoices, cancelling, moving in, a new address, restores"
+            },
+            "priority": "High",
+            "billable": false,
+            "due_hours": 0,
+            "tags": [],
+            "tasks": [
+                {
+                    "name": "Ask for their backup and its key - canned response Hosting: Send us your backup",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Jabali: make their account on the ITFlow Hosted package, with SSH access (PHP exec allowed)",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "Jabali: add [Hostname] as a domain - mail none, DNS not managed there",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "DNS: add the A record for [Hostname] on the itflow.app DNS server",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Address",
+                        "value": "Our domain"
+                    }
+                },
+                {
+                    "name": "DNS: send them the A record for [Hostname] - canned response Hosting: DNS record to add",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Address",
+                        "value": "Their own domain"
+                    }
+                },
+                {
+                    "name": "Jabali: issue the SSL certificate once [Hostname] resolves to the server",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Jabali: make the database and its user - note the name, user and password",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Managed Instances: New Instance for [Client] - [Hostname], [Agents] seats, automatic updates - copy its setup command",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "SSH as their account: git clone https://github.com/itflow-org/itflow.git into [Hostname]'s empty site folder",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Run the setup command there with our setup admin, and save the backup key it shows on their client in our ITFlow - new backups use it",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "Jabali: add the cron job the installer printed - every minute",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Check it checks in on Managed Instances",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Their backup in: upload it to their account's home folder, not the site folder",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "SSH, in the site folder: php scripts/restore_cli.php --file= the backup --key= their key - then delete the backup file",
+                    "estimate": 10,
+                    "when": null
+                },
+                {
+                    "name": "Managed Instances: New Connection Code for [Hostname] - the restore took its connection with it",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Hand it over with the code - canned response Hosting: You're moved in",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "Once they have connected it: check it checks in, and its active agents fit [Agents]",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Wrap up - canned response Hosting: All set",
+                    "estimate": 2,
+                    "when": null
+                }
+            ],
+            "fill_ins": [
+                {
+                    "name": "Hostname",
+                    "type": "text",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "Their ITFlow - acme.itflow.app, or itflow.acme.com on their own domain"
+                },
+                {
+                    "name": "Address",
+                    "type": "list",
+                    "options": [
+                        "Our domain",
+                        "Their own domain"
+                    ],
+                    "required": true,
+                    "client": false,
+                    "help": "Our domain: a name on itflow.app, our DNS record. Their own domain: their DNS record."
+                },
+                {
+                    "name": "Region",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "The server it goes on - us-east02"
+                },
+                {
+                    "name": "Agents",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "The seat limit to set on Managed Instances"
+                },
+                {
+                    "name": "Monthly",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "What the recurring invoice comes to"
+                }
+            ],
+            "portal": null
+        },
+        {
+            "name": "Hosted ITFlow - new address",
+            "description": "A hosted ITFlow moves to a new address - from itflow.app to their own domain, or the other way. The old one keeps working for a month for links in emails already sent.",
+            "subject": "Hosted ITFlow: [Client] - moving to [Hostname]",
+            "details": "<p>[Client]'s ITFlow moves from [Old hostname] to <strong>[Hostname]</strong>.</p>",
+            "category": {
+                "name": "Hosting",
+                "color": "#0a58ca",
+                "icon": "fa-server",
+                "description": "A hosted ITFlow after onboarding - agents, overdue invoices, cancelling, moving in, a new address, restores"
+            },
+            "priority": "Medium",
+            "billable": false,
+            "due_hours": 0,
+            "tags": [],
+            "tasks": [
+                {
+                    "name": "Jabali: add [Hostname] to their account, served from the same site folder as [Old hostname] - mail none, DNS not managed there",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "DNS: add the A record for [Hostname] on the itflow.app DNS server",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Address",
+                        "value": "Our domain"
+                    }
+                },
+                {
+                    "name": "DNS: send them the A record for [Hostname] - canned response Hosting: DNS record to add",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Address",
+                        "value": "Their own domain"
+                    }
+                },
+                {
+                    "name": "Jabali: issue the SSL certificate once [Hostname] resolves to the server",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Their config.php: set $config_base_url to [Hostname]",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Managed Instances: Edit [Old hostname] - Address [Hostname]",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Check it checks in, and sign in at [Hostname]",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Tell them - canned response Hosting: New address is live",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "A month on: take [Old hostname] off their account, and its A record if it was on itflow.app",
+                    "estimate": 2,
+                    "when": null
+                }
+            ],
+            "fill_ins": [
+                {
+                    "name": "Old hostname",
+                    "type": "text",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "Where it is now"
+                },
+                {
+                    "name": "Hostname",
+                    "type": "text",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "Where it is moving to - itflow.acme.com, or acme.itflow.app"
+                },
+                {
+                    "name": "Address",
+                    "type": "list",
+                    "options": [
+                        "Our domain",
+                        "Their own domain"
+                    ],
+                    "required": true,
+                    "client": false,
+                    "help": "Where the new one is. Our domain: a name on itflow.app, our DNS record. Their own domain: their DNS record."
+                }
+            ],
+            "portal": null
+        },
+        {
+            "name": "Hosted ITFlow - restore a backup",
+            "description": "A hosted customer wants their ITFlow put back to one of its nightly backups. Their admins can do it themselves in Admin > Backup - this is for when they ask us to.",
+            "subject": "Hosted ITFlow: [Client] - restore to [Restore from]",
+            "details": "<p>[Client] wants their ITFlow at [Hostname] put back to its backup from <strong>[Restore from]</strong>.</p>",
+            "category": {
+                "name": "Hosting",
+                "color": "#0a58ca",
+                "icon": "fa-server",
+                "description": "A hosted ITFlow after onboarding - agents, overdue invoices, cancelling, moving in, a new address, restores"
+            },
+            "priority": "High",
+            "billable": false,
+            "due_hours": 0,
+            "tags": [],
+            "tasks": [
+                {
+                    "name": "Confirm it with them first - canned response Hosting: Before we restore",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Once they've confirmed: Sign In as Support, Admin > Backup: Back Up Now, and download it once it's made - how it is now, in case anything from after [Restore from] is needed",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "SSH, in the site folder: php scripts/restore_cli.php --file= the backup from [Restore from] in uploads/backups",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "Check it checks in and they can sign in - if it stops checking in, New Connection Code and ask [Contact] to paste it in Admin > Managed By",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Tell them - canned response Hosting: Restore done",
+                    "estimate": 2,
+                    "when": null
+                }
+            ],
+            "fill_ins": [
+                {
+                    "name": "Hostname",
+                    "type": "text",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "Their ITFlow - acme.itflow.app, or itflow.acme.com on their own domain"
+                },
+                {
+                    "name": "Restore from",
+                    "type": "date",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "The night of the backup to go back to"
+                }
+            ],
+            "portal": null
+        },
+        {
+            "name": "Sponsorship - change tier",
+            "description": "A sponsor moves to another tier. Raise it by hand on their client - the fill-ins say what comes or goes with the move.",
+            "subject": "Sponsorship: [Client] - now [Tier]",
+            "details": "<p>[Client] moves from [Was] to <strong>[Tier]</strong>, [Monthly] a month from the next invoice.</p>",
+            "category": {
+                "name": "Sponsorship",
+                "color": "#ab296a",
+                "icon": "fa-heart",
+                "description": "A sponsor after onboarding - tier changes, overdue invoices, ending, white-label key renewals"
+            },
+            "priority": "Medium",
+            "billable": false,
+            "due_hours": 0,
+            "tags": [],
+            "tasks": [
+                {
+                    "name": "Recurring invoice: swap [Was] for [Tier] at [Monthly], from the next invoice",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Website: in $sponsors, set [Shown as]'s 'tier' - none for Supporter, 'company' for Sponsor, 'premier' for Premier Sponsor",
+                    "estimate": 5,
+                    "when": {
+                        "fill_in": "Anonymous",
+                        "value": "No"
+                    }
+                },
+                {
+                    "name": "Ask for their logo - canned response Sponsor: Send us your logo",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Logo",
+                        "value": "Ask for one"
+                    }
+                },
+                {
+                    "name": "Website: put their logo in assets/img/sponsors/ and give [Shown as] its 'logo' in $sponsors",
+                    "estimate": 5,
+                    "when": {
+                        "fill_in": "Logo",
+                        "value": "Ask for one"
+                    }
+                },
+                {
+                    "name": "Website: take their logo out of assets/img/sponsors/ and [Shown as]'s 'logo' out of $sponsors",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Logo",
+                        "value": "Take it off"
+                    }
+                },
+                {
+                    "name": "Make their white-label key and send it - canned response Sponsor: Your white-label key",
+                    "estimate": 5,
+                    "when": {
+                        "fill_in": "White label",
+                        "value": "Send a key"
+                    }
+                },
+                {
+                    "name": "Tickets > Recurring: a yearly one for [Client] from Sponsorship - white-label key renewal, starting two weeks before the key runs out",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "White label",
+                        "value": "Send a key"
+                    }
+                },
+                {
+                    "name": "Tickets > Recurring: delete [Client]'s white-label key renewal - the key they have works until it runs out",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "White label",
+                        "value": "Stop renewing"
+                    }
+                },
+                {
+                    "name": "Add [Contact] to the Premier Sponsor meetings list",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Meetings",
+                        "value": "Invite them"
+                    }
+                },
+                {
+                    "name": "Take [Contact] off the Premier Sponsor meetings list",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Meetings",
+                        "value": "Take them off"
+                    }
+                },
+                {
+                    "name": "Wrap up - canned response Sponsor: Tier changed",
+                    "estimate": 2,
+                    "when": null
+                }
+            ],
+            "fill_ins": [
+                {
+                    "name": "Was",
+                    "type": "list",
+                    "options": [
+                        "Supporter",
+                        "Sponsor",
+                        "Premier Sponsor"
+                    ],
+                    "required": true,
+                    "client": true,
+                    "help": "Their tier now"
+                },
+                {
+                    "name": "Tier",
+                    "type": "list",
+                    "options": [
+                        "Supporter",
+                        "Sponsor",
+                        "Premier Sponsor"
+                    ],
+                    "required": true,
+                    "client": true,
+                    "help": "The tier they are moving to"
+                },
+                {
+                    "name": "Monthly",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "What the recurring invoice comes to"
+                },
+                {
+                    "name": "Shown as",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "Their name on itflow.org - Anonymous when they are not shown"
+                },
+                {
+                    "name": "Anonymous",
+                    "type": "yesno",
+                    "options": [],
+                    "required": false,
+                    "client": false,
+                    "help": "Yes: nothing on itflow.org"
+                },
+                {
+                    "name": "White label",
+                    "type": "list",
+                    "options": [
+                        "Send a key",
+                        "Stop renewing",
+                        "No change"
+                    ],
+                    "required": true,
+                    "client": false,
+                    "help": "Send a key: up from Supporter. Stop renewing: down to Supporter."
+                },
+                {
+                    "name": "Logo",
+                    "type": "list",
+                    "options": [
+                        "Ask for one",
+                        "Take it off",
+                        "No change"
+                    ],
+                    "required": true,
+                    "client": false,
+                    "help": "Ask for one: up from Supporter. Take it off: down to Supporter. No change when anonymous."
+                },
+                {
+                    "name": "Meetings",
+                    "type": "list",
+                    "options": [
+                        "Invite them",
+                        "Take them off",
+                        "No change"
+                    ],
+                    "required": true,
+                    "client": false,
+                    "help": "Invite them: up to Premier Sponsor. Take them off: down from it."
+                }
+            ],
+            "portal": null
+        },
+        {
+            "name": "Sponsorship - ending",
+            "description": "A sponsor stops. Their perks carry on to the end of the month they paid for, then come off.",
+            "subject": "Sponsorship: [Client] - ending [Ends on]",
+            "details": "<p>[Client], a [Tier], stops sponsoring. Their perks carry on to <strong>[Ends on]</strong>, the end of the month they have paid for.</p>",
+            "category": {
+                "name": "Sponsorship",
+                "color": "#ab296a",
+                "icon": "fa-heart",
+                "description": "A sponsor after onboarding - tier changes, overdue invoices, ending, white-label key renewals"
+            },
+            "priority": "Medium",
+            "billable": false,
+            "due_hours": 0,
+            "tags": [],
+            "tasks": [
+                {
+                    "name": "Recurring invoice: Pause it, so nothing is invoiced after [Ends on]",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Thank them - canned response Sponsor: Thank you for sponsoring",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "[Ends on]: Website: take [Shown as] out of $sponsors, and their logo out of assets/img/sponsors/",
+                    "estimate": 5,
+                    "when": {
+                        "fill_in": "Anonymous",
+                        "value": "No"
+                    }
+                },
+                {
+                    "name": "[Ends on]: Forum: take the heart off [Forum users]",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Tickets > Recurring: delete [Client]'s white-label key renewal - the key they have works until it runs out",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "White label",
+                        "value": "Yes"
+                    }
+                },
+                {
+                    "name": "Take [Contact] off the Premier Sponsor meetings list",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Tier",
+                        "value": "Premier Sponsor"
+                    }
+                },
+                {
+                    "name": "Archive [Client], unless they still host with us or have anything else with us",
+                    "estimate": 2,
+                    "when": null
+                }
+            ],
+            "fill_ins": [
+                {
+                    "name": "Tier",
+                    "type": "list",
+                    "options": [
+                        "Supporter",
+                        "Sponsor",
+                        "Premier Sponsor"
+                    ],
+                    "required": true,
+                    "client": true,
+                    "help": "Their tier"
+                },
+                {
+                    "name": "Ends on",
+                    "type": "date",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "The end of the month they have paid for"
+                },
+                {
+                    "name": "Shown as",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "Their name on itflow.org - Anonymous when they are not shown"
+                },
+                {
+                    "name": "Forum users",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "Forum usernames with the heart"
+                },
+                {
+                    "name": "Anonymous",
+                    "type": "yesno",
+                    "options": [],
+                    "required": false,
+                    "client": false,
+                    "help": "Yes: nothing on itflow.org"
+                },
+                {
+                    "name": "White label",
+                    "type": "yesno",
+                    "options": [],
+                    "required": false,
+                    "client": false,
+                    "help": "Yes: they have a white-label key"
+                }
+            ],
+            "portal": null
+        },
+        {
+            "name": "Sponsorship - white-label key renewal",
+            "description": "A sponsor's new white-label key for the year - raised by the yearly recurring ticket set up when their first key was sent.",
+            "subject": "Sponsorship: [Client] - white-label key renewal",
+            "details": "<p>[Client]'s white-label key runs out soon. While they still sponsor at a tier with white label, they get a new one for the year.</p>",
+            "category": {
+                "name": "Sponsorship",
+                "color": "#ab296a",
+                "icon": "fa-heart",
+                "description": "A sponsor after onboarding - tier changes, overdue invoices, ending, white-label key renewals"
+            },
+            "priority": "Medium",
+            "billable": false,
+            "due_hours": 168,
+            "tags": [],
+            "tasks": [
+                {
+                    "name": "Check they still sponsor at Sponsor or Premier Sponsor with nothing overdue - if they stopped, delete this recurring ticket and close this one",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Make their new white-label key, good for a year",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "Send it - canned response Sponsor: Your new white-label key",
+                    "estimate": 2,
+                    "when": null
+                }
+            ],
+            "fill_ins": [],
+            "portal": null
+        },
+        {
+            "name": "Sponsorship - overdue",
+            "description": "A sponsor's invoice is overdue. Unpaid 14 days after it was due, their name or logo comes off itflow.org until it is paid, as the terms say.",
+            "subject": "Sponsorship: [Client] - [Invoice] overdue",
+            "details": "<p>Invoice <strong>[Invoice]</strong> for [Client]'s sponsorship is overdue. Still unpaid on [Comes off on], [Shown as] comes off itflow.org until it is paid.</p>",
+            "category": {
+                "name": "Sponsorship",
+                "color": "#ab296a",
+                "icon": "fa-heart",
+                "description": "A sponsor after onboarding - tier changes, overdue invoices, ending, white-label key renewals"
+            },
+            "priority": "Medium",
+            "billable": false,
+            "due_hours": 0,
+            "tags": [],
+            "tasks": [
+                {
+                    "name": "Remind them - canned response Sponsor: Invoice overdue",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "[Comes off on], still unpaid: Website: comment [Shown as] out of $sponsors, to put back later",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Anonymous",
+                        "value": "No"
+                    }
+                },
+                {
+                    "name": "Once it is paid: put [Shown as] back in $sponsors - canned response Sponsor: Back on itflow.org",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Anonymous",
+                        "value": "No"
+                    }
+                },
+                {
+                    "name": "Once it is paid: resolve this",
+                    "estimate": 1,
+                    "when": {
+                        "fill_in": "Anonymous",
+                        "value": "Yes"
+                    }
+                }
+            ],
+            "fill_ins": [
+                {
+                    "name": "Invoice",
+                    "type": "text",
+                    "options": [],
+                    "required": true,
+                    "client": true,
+                    "help": "Its number - INV-123"
+                },
+                {
+                    "name": "Comes off on",
+                    "type": "date",
+                    "options": [],
+                    "required": true,
+                    "client": false,
+                    "help": "14 days after it was due"
+                },
+                {
+                    "name": "Shown as",
+                    "type": "text",
+                    "options": [],
+                    "required": false,
+                    "client": true,
+                    "help": "Their name on itflow.org - Anonymous when they are not shown"
+                },
+                {
+                    "name": "Anonymous",
+                    "type": "yesno",
+                    "options": [],
+                    "required": false,
+                    "client": false,
+                    "help": "Yes: nothing on itflow.org"
+                }
+            ],
+            "portal": null
+        }
+    ]
+}
