@@ -35,7 +35,7 @@
                     "when": null
                 },
                 {
-                    "name": "Jabali: make their account on the ITFlow Hosted package (PHP exec allowed)",
+                    "name": "Jabali: make their account on the ITFlow Hosted package, with SSH access (PHP exec allowed)",
                     "estimate": 5,
                     "when": null
                 },
@@ -66,33 +66,38 @@
                     "when": null
                 },
                 {
-                    "name": "Jabali: install ITFlow from Apps with our setup admin, company [Client]",
-                    "estimate": 5,
-                    "when": null
-                },
-                {
-                    "name": "Update it to the latest version - Maintenance > Update",
-                    "estimate": 5,
-                    "when": null
-                },
-                {
-                    "name": "Settings: time zone [Time zone], company details, turn cron on - leave mail for them",
-                    "estimate": 5,
-                    "when": null
-                },
-                {
-                    "name": "config.php: add $config_manager_required = true; - it turns on Admin > Managed By and keeps it managed",
+                    "name": "Jabali: make the database and its user - note the name, user and password",
                     "estimate": 2,
                     "when": null
                 },
                 {
-                    "name": "Managed Instances: add it for [Client] - [Agents] seats, automatic updates - and paste its code into Admin > Managed By there",
+                    "name": "Managed Instances: New Instance for [Client] - [Hostname], [Agents] seats, automatic updates - copy its setup command",
                     "estimate": 5,
                     "when": null
                 },
                 {
-                    "name": "Check it checks in and shows healthy on Managed Instances",
+                    "name": "SSH as their account: git clone https://github.com/itflow-org/itflow.git into [Hostname]'s empty site folder",
                     "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Run the setup command there - our setup admin instead of their contact, add --timezone=[Time zone] - and save the password and backup key it shows on their client in our ITFlow",
+                    "estimate": 5,
+                    "when": null
+                },
+                {
+                    "name": "Jabali: add the cron job the installer printed - every minute",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Check it checks in on Managed Instances",
+                    "estimate": 2,
+                    "when": null
+                },
+                {
+                    "name": "Sign in and look it over - company, time zone, Cron is running - leave mail for them",
+                    "estimate": 5,
                     "when": null
                 },
                 {
