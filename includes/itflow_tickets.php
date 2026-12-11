@@ -14,7 +14,8 @@
  *
  * ITFlow tells the contact (its Ticket Created email - they reply to it to
  * add anything), the new-ticket address and the agent, as for a ticket raised
- * there. The API key's user needs Modify on Clients and on Support.
+ * there. The API key's user needs Modify on Clients and on Support (Admin > Users >
+ * Roles), and the key is made in Admin > Users > API Keys.
  *
  * With the products in $signup['itflow_products'] as well (and Modify on
  * Sales), it bills them too: a client portal invite for the primary contact
@@ -22,8 +23,13 @@
  * a monthly recurring invoice made from its products, whose first invoice is
  * made and emailed straight away. Its ticket waits on that invoice, On Hold:
  * once it is paid in full ITFlow opens the ticket again, tells its agent and
- * - with its setting on - makes the lead a client. The prices shown here then
- * come from those products (itflowProductPrices()).
+ * makes the lead a client. The prices shown here then come from those products
+ * (itflowProductPrices()).
+ *
+ * The key goes in the X-API-Key header on every call - ITFlow turns away a key
+ * in the address, where web server logs keep it, from its 4.5.0 database
+ * update on - and in the body of a POST as well, for an ITFlow older than the
+ * header.
  *
  * What can't be opened - ITFlow down, a key or template that's wrong - is
  * emailed as before, saying why, so no sign-up is lost. The same form sent
@@ -103,19 +109,23 @@ function itflowApplyProductPrices(array &$hosting, array &$sponsor_tiers) {
 
 /*
  * One API call - $endpoint such as 'tickets/create', POSTed as JSON, or read
- * with GET when $get. The answer decoded (null when there was none to read),
- * its HTTP status in $status (0 when ITFlow couldn't be reached).
+ * with GET when $get. The key goes in the X-API-Key header, never the address.
+ * The answer decoded (null when there was none to read), its HTTP status in
+ * $status (0 when ITFlow couldn't be reached).
  */
 function itflowApi($endpoint, array $data, &$status = 0, $get = false, $timeout = 15) {
     global $signup;
     $status = 0;
-    $data['api_key'] = (string) $signup['itflow_api_key'];
+    $key = (string) $signup['itflow_api_key'];
     $url = rtrim((string) $signup['itflow_url'], '/') . '/api/v1/' . $endpoint . '.php';
     if ($get) {
-        $url .= '?' . http_build_query($data);
+        $url .= $data ? '?' . http_build_query($data) : '';
+    } else {
+        // In the body too, for an ITFlow from before the header - a body isn't logged
+        $data['api_key'] = $key;
     }
     $body = $get ? '' : json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-    $headers = ['Accept: application/json', 'User-Agent: itflow.org sign-up'];
+    $headers = ['Accept: application/json', 'User-Agent: itflow.org sign-up', 'X-API-Key: ' . $key];
     if (!$get) {
         $headers[] = 'Content-Type: application/json';
     }
@@ -252,6 +262,9 @@ function itflowSignupTickets(array $in) {
                 'contact_primary' => in_array('primary', $person['roles'], true) ? 1 : 0,
                 'contact_billing' => in_array('billing', $person['roles'], true) ? 1 : 0,
                 'contact_technical' => in_array('technical', $person['roles'], true) ? 1 : 0,
+                // Where they work - a list since ITFlow's contacts can work at several of a
+                // client's locations (database 4.6.2), the one id before that
+                'contact_location_ids' => $location_id ? [$location_id] : [],
                 'contact_location_id' => $location_id,
             ], $error);
             if (in_array('primary', $person['roles'], true)) {

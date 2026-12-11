@@ -378,16 +378,16 @@ $signup = [
     'notify_to'   => ['sales@itflow.org'],                  // who receives sign-ups (one or more)
     'form_secret' => 'CHANGE-ME-to-a-long-random-string',   // set the real one in config.local.php
     // Sign-ups as tickets in our ITFlow, through its API: the company as a lead with its contacts, and a
-    // ticket for each thing asked for. Set both in config.local.php - the key from Admin > API Keys, for a
+    // ticket for each thing asked for. Set both in config.local.php - the key from Admin > Users > API Keys, for a
     // user whose role has Modify on Clients and on Support. Empty: every sign-up is emailed instead.
     'itflow_url'     => '',
     'itflow_api_key' => '',
-    // The ticket template each ticket is raised from (its id, from Admin > Ticket Templates): its
+    // The ticket template each ticket is raised from (its id, from Admin > Templates > Tickets): its
     // category, tasks, agent and priority, with its fill-ins answered from the form. 0: a plain ticket.
     'ticket_templates' => ['hosting' => 0, 'sponsor' => 0],
     // Still email notify_to a copy of each sign-up that went in as a ticket
     'ticket_email' => true,
-    // Bill them there too - the ITFlow products each is invoiced with (their ids, from Sales > Products): 'hosting' the
+    // Bill them there too - the ITFlow products each is invoiced with (their ids, from Billing > Products): 'hosting' the
     // instance with its included agents, 'seat' each agent more, and one per tier in $sponsor_tiers. Set, a
     // sign-up gets a client portal invite and a monthly recurring invoice whose first invoice is emailed straight away,
     // with a Pay button here; its ticket waits On Hold until that is paid. The prices shown then come from the products.

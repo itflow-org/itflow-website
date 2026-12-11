@@ -94,8 +94,8 @@ It writes both widths into `assets/img/shots/` and trims the scrollbar off the e
 
 The form can put each sign-up into our ITFlow - as a ticket to work through, through ITFlow's API. Without it, every sign-up is emailed (see Mail). In that ITFlow:
 
-1. Make a role with **Modify** on **Clients** and on **Support**, an agent with that role for the website, and an API key for that agent in Admin > API Keys.
-2. Import `tools/itflow-onboarding-ticket-templates.json` in Admin > Ticket Templates and `tools/itflow-onboarding-canned-responses.json` in Admin > Canned Responses. They bring the **Onboard Hosting** and **Onboard Sponsor** ticket categories with them. Set who each template goes to - a file doesn't carry that.
+1. Make a role with **Modify** on **Clients** and on **Support**, an agent with that role for the website, and an API key for that agent in Admin > Users > API Keys.
+2. Import `tools/itflow-onboarding-ticket-templates.json` in Admin > Templates > Tickets and `tools/itflow-onboarding-canned-responses.json` in Admin > Templates > Canned Responses (each under the arrow beside its New button). They bring the **Onboard Hosting** and **Onboard Sponsor** ticket categories with them. Set who each template goes to - a file doesn't carry that.
 3. Put the address, the key and the two templates' ids (the number in each template's address) into `config.local.php`:
 
 ```php
@@ -116,7 +116,7 @@ With no template set (`0`), the ticket is a plain one with the sign-up in it. Wh
 
 ### Invoiced as they sign up
 
-Map the ITFlow products each thing is billed with, and each sign-up is invoiced there too. Give the key's role **Modify** on **Sales** as well, and add to `config.local.php` the products' ids (the number in each product's address in Sales > Products):
+Map the ITFlow products each thing is billed with, and each sign-up is invoiced there too. Give the key's role **Modify** on **Sales** as well, and add to `config.local.php` the products' ids (the number in each product's address in Billing > Products):
 
 ```php
 $signup['itflow_products'] = ['hosting' => 23, 'seat' => 24, 'supporter' => 25, 'company' => 26, 'premier' => 27];
@@ -129,7 +129,7 @@ $signup['itflow_products'] = ['hosting' => 23, 'seat' => 24, 'supporter' => 25, 
 - **Ties each ticket to its first invoice, On Hold.** Only your team hears about the ticket; the customer has the invoice's email and the portal invite.
 - Ends on a thank-you page with a **Pay** button for each invoice.
 
-Once an invoice is paid in full - by card from its email or the portal, or a payment recorded by hand - ITFlow opens its ticket again with a note that it was paid and tells its agent, and the lead becomes a client (Admin > Settings > Invoices and billing, on by default). The work starts from there.
+Once an invoice is paid in full - by card from its email or the portal, or a payment recorded by hand - ITFlow opens its ticket again with a note that it was paid and tells its agent, and the lead becomes a client. The work starts from there.
 
 The prices on this site then come from those products, kept for 10 minutes - change a price in ITFlow and the site follows. With a product left at `0`, that thing is not invoiced: its ticket opens as before, for you to invoice by hand.
 
@@ -151,7 +151,7 @@ Keep the real form secret and mail password out of git, in `config.local.php` ne
 $signup['form_secret']   = 'a-long-random-string';          // required - openssl rand -hex 32
 $mail['password']        = 'smtp-password';
 $signup['itflow_url']     = 'https://billing.example.com';  // optional - see "Sign-ups as tickets in ITFlow"
-$signup['itflow_api_key'] = 'from Admin > API Keys';
+$signup['itflow_api_key'] = 'from Admin > Users > API Keys';
 ```
 
 The form secret has to be set: config.php's own is public, so with it the bot check keeps nobody out.

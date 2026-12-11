@@ -24,18 +24,18 @@ $signup['form_secret'] = 'replace-with-a-long-random-string';
 $mail['password'] = '';
 
 // Sign-ups as tickets in our ITFlow: its address, and an API key from
-// Admin > API Keys for a user whose role has Modify on Clients and on Support.
+// Admin > Users > API Keys for a user whose role has Modify on Clients and on Support.
 // Left empty, every sign-up is emailed instead.
 $signup['itflow_url']     = '';   // e.g. 'https://billing.pittpc.com'
 $signup['itflow_api_key'] = '';
 
 // The ticket templates the tickets are raised from - their ids, from
-// Admin > Ticket Templates (the number in the template's address)
+// Admin > Templates > Tickets (the number in the template's address)
 // $signup['ticket_templates'] = ['hosting' => 0, 'sponsor' => 0];
 // $signup['ticket_email']     = true;   // still email notify_to a copy of each one
 
 // Bill them there too: the products each is invoiced with - their ids, from
-// Sales > Products. The key's role then needs Modify on Sales as well.
+// Billing > Products. The key's role then needs Modify on Sales as well.
 // $signup['itflow_products'] = ['hosting' => 0, 'seat' => 0, 'supporter' => 0, 'company' => 0, 'premier' => 0];
 
 // ===========================================================================
