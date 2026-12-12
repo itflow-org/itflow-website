@@ -640,23 +640,18 @@
                     "when": null
                 },
                 {
-                    "name": "SSH, in the site folder: php scripts/restore_cli.php --file= the backup --key= their key - then delete the backup file",
+                    "name": "SSH, in the site folder: php scripts/restore_cli.php --file= the backup --key= their key, then php scripts/update_cli.php --update_db if it says the backup is older - and delete the backup file",
                     "estimate": 10,
                     "when": null
                 },
                 {
-                    "name": "Managed Instances: New Connection Code for [Hostname] - the restore took its connection with it",
+                    "name": "Check it still checks in, and its active agents fit [Agents] - if it stopped, it is on a release before 26.12.11: New Connection Code, and ask [Contact] to paste it in Admin > Managed By",
                     "estimate": 2,
                     "when": null
                 },
                 {
-                    "name": "Hand it over with the code - canned response Hosting: You're moved in",
+                    "name": "Hand it over - canned response Hosting: You're moved in",
                     "estimate": 5,
-                    "when": null
-                },
-                {
-                    "name": "Once they have connected it: check it checks in, and its active agents fit [Agents]",
-                    "estimate": 2,
                     "when": null
                 },
                 {

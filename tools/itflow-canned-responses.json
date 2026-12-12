@@ -299,7 +299,7 @@
         },
         {
             "name": "Hosting: You're moved in",
-            "body": "<p>Hi [First Name],</p><p>Your ITFlow is moved in and running at <strong>https://[Hostname]</strong>. Sign in with your usual email and password - everything is as you left it.</p><p><strong>One thing to finish:</strong> open <strong>Admin &gt; Managed By</strong>, paste this code and click Connect. It lets us keep your ITFlow updated and backed up, and sets your [Agents] agent seats. The code works for 7 days.</p><p><strong>[Connection code]</strong></p><ul><li>Leave your old ITFlow's cron job off for good, so the two don't both collect your ticket email. Once you're happy, you can take the old one down.</li><li>If your mail or your agents' sign-in goes through Microsoft 365 or Google, add https://[Hostname] to that app's redirect addresses in Microsoft's or Google's settings.</li><li>If the address has changed, let your team and clients know.</li></ul>",
+            "body": "<p>Hi [First Name],</p><p>Your ITFlow is moved in and running at <strong>https://[Hostname]</strong>. Sign in with your usual email and password - everything is as you left it. From here we keep it updated and backed up, with your [Agents] agent seats.</p><ul><li>Leave your old ITFlow's cron job off for good, so the two don't both collect your ticket email. Once you're happy, you can take the old one down.</li><li>If your mail or your agents' sign-in goes through Microsoft 365 or Google, add https://[Hostname] to that app's redirect addresses in Microsoft's or Google's settings.</li><li>If the address has changed, let your team and clients know.</li></ul>",
             "categories": [
                 {
                     "name": "Hosting",
