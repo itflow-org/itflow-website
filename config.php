@@ -203,11 +203,14 @@ $start = [
 // 'logo' is a path under assets/img/sponsors/ - until the file exists, their name
 // shows on the tile instead. Logos are sized to look the same weight whatever their
 // shape (see the README in that folder).
+// 'logo_hover' (optional) is the logo in colour, for one whose 'logo' has something
+// cut out to still show in one tone, where colour on hover would lose it - PittPC's
+// bridge, say. The tile shows 'logo' in one tone, and 'logo_hover' on hovering.
 // 'since' is the month they started, 'YYYY-MM' (or just 'YYYY') - shown on the tiles,
 // and on hovering a name.
 // ---------------------------------------------------------------------------
 $sponsors = [
-    ['name' => 'PittPC',                  'tier' => 'premier', 'logo' => 'assets/img/sponsors/pittpc.svg',        'url' => 'https://pittpc.com',           'since' => '2018'],
+    ['name' => 'PittPC',                  'tier' => 'premier', 'logo' => 'assets/img/sponsors/pittpc.svg',        'logo_hover' => 'assets/img/sponsors/pittpc-color.svg', 'url' => 'https://pittpc.com', 'since' => '2018'],
     ['name' => 'Mountaineer IT',          'tier' => 'premier', 'logo' => 'assets/img/sponsors/mountaineerit.png', 'url' => 'https://mountaineerit.com',    'since' => '2025-12'],
     ['name' => 'DigiBandit',              'tier' => 'premier', 'logo' => 'assets/img/sponsors/digibandit.png',    'url' => 'https://dbits.ca',             'since' => '2025-05'],
     ['name' => 'F1 for Help',             'tier' => 'premier', 'logo' => 'assets/img/sponsors/f1forhelp.svg',     'url' => 'https://www.f1forhelp.net',    'since' => '2024-01'],

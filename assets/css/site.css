@@ -438,6 +438,16 @@ a.sponsor-tile:hover .sponsor-logo, a.sponsor-tile:focus-visible .sponsor-logo {
     .sponsor-logo, a.sponsor-tile:hover .sponsor-logo, a.sponsor-tile:focus-visible .sponsor-logo { filter: brightness(0) invert(1); }
     .sponsor-logo { opacity: .7; }
 }
+/* A logo with a colour one for hover ('logo_hover') - the two in the same spot, one showing at a time; in the dark, the one-tone one stays */
+.sponsor-logo-pair { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; max-width: 100%; }
+.sponsor-logo-pair > .sponsor-logo { grid-area: 1 / 1; }
+.sponsor-logo-pair > .sponsor-logo-hover { filter: none; opacity: 0; }
+a.sponsor-tile:hover .sponsor-logo-pair > .sponsor-logo-rest, a.sponsor-tile:focus-visible .sponsor-logo-pair > .sponsor-logo-rest { opacity: 0; }
+a.sponsor-tile:hover .sponsor-logo-pair > .sponsor-logo-hover, a.sponsor-tile:focus-visible .sponsor-logo-pair > .sponsor-logo-hover { opacity: 1; }
+@media (prefers-color-scheme: dark) {
+    .sponsor-logo-pair > .sponsor-logo-hover { display: none; }
+    a.sponsor-tile:hover .sponsor-logo-pair > .sponsor-logo-rest, a.sponsor-tile:focus-visible .sponsor-logo-pair > .sponsor-logo-rest { opacity: 1; }
+}
 .sponsor-name { font-size: 1.5rem; font-weight: 750; letter-spacing: -0.015em; text-wrap: balance; }
 /* The Sponsor tier ('company') - smaller logo tiles */
 .sponsor-wall-company { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }

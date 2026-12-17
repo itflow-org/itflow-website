@@ -136,8 +136,18 @@ function sponsorTileHtml(array $sponsor, $show) {
         . "<$tag class=\"sponsor-tile\"" . ($tag === 'a' ? ' href="' . e($sponsor['url']) . '" target="_blank" rel="noopener" title="' . e($sponsor['name']) . '"' : '') . '>';
     if ($logo !== '') {
         $size = sponsorLogoSize($sponsor['logo'], $show);
-        $html .= '<img class="sponsor-logo" src="' . e($logo) . '" alt="' . e($sponsor['name']) . '"'
-            . ($size ? ' width="' . $size[0] . '" height="' . $size[1] . '"' : '') . ' loading="lazy" decoding="async">';
+        $img = function ($src, $class, $alt) use ($size) {
+            return '<img class="sponsor-logo' . $class . '" src="' . e($src) . '" alt="' . e($alt) . '"'
+                . ($size ? ' width="' . $size[0] . '" height="' . $size[1] . '"' : '')
+                . ($alt === '' ? ' aria-hidden="true"' : '') . ' loading="lazy" decoding="async">';
+        };
+        $hover = siteFileExists($sponsor['logo_hover'] ?? '') ? asset($sponsor['logo_hover']) : '';
+        if ($hover !== '') {
+            // Its logo in one tone, and in colour on hover - the two in the same spot
+            $html .= '<span class="sponsor-logo-pair">' . $img($logo, ' sponsor-logo-rest', $sponsor['name']) . $img($hover, ' sponsor-logo-hover', '') . '</span>';
+        } else {
+            $html .= $img($logo, '', $sponsor['name']);
+        }
     } else {
         $html .= '<span class="sponsor-name">' . e($sponsor['name']) . '</span>';
     }
