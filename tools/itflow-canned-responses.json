@@ -5,7 +5,7 @@
     "responses": [
         {
             "name": "Hosting: All set",
-            "body": "<p>Hi [First Name],</p><p>Good to see you're in. We've taken our setup account off your ITFlow, so every seat is yours. We're resolving this ticket now - for anything else, reply here or email us any time.</p><p>Your invoices are in our client portal each month, where you can also save a card so they're paid by themselves.</p><p>Welcome to hosted ITFlow.</p>",
+            "body": "<p>Hi [First Name],</p><p>Glad to see you're signed in. We've removed the account we used for setup, so every agent seat is yours.</p><p>Each month's invoice will be in our client portal, and if you save a card there, it's paid automatically.</p><p>We'll close out this ticket now, but we're here whenever you need us. Just reply to this email or send us a new one.</p><p>Welcome to hosted ITFlow.</p>",
             "categories": [
                 {
                     "name": "Onboard Hosting",
@@ -26,7 +26,7 @@
         },
         {
             "name": "Hosting: Confirm the details",
-            "body": "<p>Hi [First Name],</p><p>Thanks for signing up for hosted ITFlow. Before we set it up, here is what we have:</p><ul><li>Address: <strong>[Hostname]</strong></li><li>Agents: [Agents]</li><li>Region: [Region]</li><li>Each month: [Monthly]</li></ul><p>[What to check]</p><p>Just reply here - and if anything needs changing, more agents or a different address, tell us before you pay and we'll send a new invoice.</p>",
+            "body": "<p>Hi [First Name],</p><p>Thanks for signing up for hosted ITFlow. Before we set it up, we'd like to check something with you. Here's what we have so far:</p><ul><li>Address: <strong>[Hostname]</strong></li><li>Agents: [Agents]</li><li>Region: [Region]</li><li>Monthly price: [Monthly]</li></ul><p>[What to check]</p><p>Just reply to this email to let us know. If you'd like to change anything, such as the number of agents or the address, tell us before you pay and we'll send an updated invoice.</p>",
             "categories": [
                 {
                     "name": "Onboard Hosting",
@@ -41,7 +41,7 @@
         },
         {
             "name": "Hosting: DNS record to add",
-            "body": "<p>Hi [First Name],</p><p>To use <strong>[Hostname]</strong>, add this record where your domain's DNS is managed:</p><table><tbody><tr><td>Type</td><td><strong>A</strong></td></tr><tr><td>Name</td><td><strong>[Hostname]</strong> - some DNS panels want only the first part</td></tr><tr><td>Value</td><td><strong>[Server IP]</strong></td></tr><tr><td>TTL</td><td>Automatic, or 3600</td></tr></tbody></table><p>Reply here once it's in. As soon as it resolves we put the certificate on it and finish setting up your ITFlow.</p>",
+            "body": "<p>Hi [First Name],</p><p>To point <strong>[Hostname]</strong> at your ITFlow, please add this record wherever your domain's DNS is managed:</p><table><tbody><tr><td>Type</td><td><strong>A</strong></td></tr><tr><td>Name</td><td><strong>[Hostname]</strong> (some DNS providers only want the first part)</td></tr><tr><td>Value</td><td><strong>[Server IP]</strong></td></tr><tr><td>TTL</td><td>Automatic, or 3600</td></tr></tbody></table><p>Reply to this email once it's added. As soon as the record is live, we'll install the SSL certificate and finish the rest.</p>",
             "categories": [
                 {
                     "name": "Onboard Hosting",
@@ -62,7 +62,7 @@
         },
         {
             "name": "Hosting: Payment received",
-            "body": "<p>Hi [First Name],</p><p>Thank you - your payment is in. We're setting up your ITFlow at <strong>[Hostname]</strong> now, usually the same business day, and we'll send your invite to sign in here as soon as it's ready.</p>",
+            "body": "<p>Hi [First Name],</p><p>Thanks, we've received your payment. We're setting up your ITFlow at <strong>[Hostname]</strong> now. It's usually ready the same business day, and we'll send your invite to sign in as soon as it is.</p>",
             "categories": [
                 {
                     "name": "Onboard Hosting",
@@ -77,7 +77,7 @@
         },
         {
             "name": "Hosting: Payment reminder",
-            "body": "<p>Hi [First Name],</p><p>Your first invoice for hosted ITFlow is still waiting. You can pay it from the invoice email, or in our client portal, where you can save a card for the months ahead.</p><p>As soon as it's paid we set up your ITFlow at <strong>[Hostname]</strong> - usually the same business day.</p>",
+            "body": "<p>Hi [First Name],</p><p>Just a quick reminder that your first invoice for hosted ITFlow is still open. You can pay it from the link in the invoice email or in our client portal, where you can also save a card for future months.</p><p>Once it's paid, we'll set up your ITFlow at <strong>[Hostname]</strong>, usually the same business day. If you have any questions in the meantime, just reply to this email.</p>",
             "categories": [
                 {
                     "name": "Onboard Hosting",
@@ -92,7 +92,7 @@
         },
         {
             "name": "Hosting: Your ITFlow is ready",
-            "body": "<p>Hi [First Name],</p><p>Your ITFlow is ready at <strong>https://[Hostname]</strong>.</p><p><strong>1. Accept your invite.</strong> Open this link, choose your password and sign in - it works for 7 days:<br />[Invite link]</p><p><strong>2. Connect your mail.</strong> In <strong>Admin &gt; Mail</strong>, set up sending - and receiving, for email to tickets - with your own mail server, Microsoft 365 or Google. ITFlow sends nothing until you do: no invites, no ticket emails, no invoices. The steps are at https://docs.itflow.org/admin/mail</p><p><strong>3. Invite your team.</strong> In <strong>Admin &gt; Users</strong>, New User. You have [Agents] agent seats - clients and their portal contacts are free.</p><p>We keep it up to date and back it up every night. Anything you need, just reply here.</p>",
+            "body": "<p>Hi [First Name],</p><p>Good news: your ITFlow is ready at <strong>https://[Hostname]</strong>. Here's how to get started.</p><p><strong>1. Accept your invite.</strong> Open the link below, choose a password and sign in. The link works for 7 days.<br />[Invite link]</p><p><strong>2. Connect your email.</strong> In <strong>Admin &gt; Settings &gt; Mail</strong>, set up sending with your own mail server, Microsoft 365 or Google. Set up receiving too if you'd like emails to become tickets. Until sending is set up, ITFlow can't email anything: no invites, no ticket emails, no invoices. Our guide has the steps: https://docs.itflow.org/admin/mail</p><p><strong>3. Invite your team.</strong> In <strong>Admin &gt; Users</strong>, click <strong>New User</strong>. You have [Agents] agent seats. Clients and their portal contacts are free and don't count toward them.</p><p>We'll keep your ITFlow up to date and back it up every night. If you need a hand with anything, just reply to this email.</p>",
             "categories": [
                 {
                     "name": "Onboard Hosting",
@@ -107,7 +107,7 @@
         },
         {
             "name": "Sponsor: Send us your logo",
-            "body": "<p>Hi [First Name],</p><p>So we can put your logo on itflow.org, reply with it - an SVG, or a PNG at least 600 pixels wide on a transparent background. It will link to [Website].</p>",
+            "body": "<p>Hi [First Name],</p><p>We'd love to get your logo up on itflow.org. Could you reply to this email with it attached? An SVG is ideal, or a PNG at least 600 pixels wide with a transparent background.</p><p>We'll link it to [Website]. If you'd like it to point somewhere else, just let us know.</p>",
             "categories": [
                 {
                     "name": "Onboard Sponsor",
@@ -128,7 +128,7 @@
         },
         {
             "name": "Sponsor: Thank you",
-            "body": "<p>Hi [First Name],</p><p>Thank you for sponsoring ITFlow - your payment is in, and you're a <strong>[Tier]</strong> from today. Sponsors are what keep ITFlow free and open source.</p><p>We'll be in touch here about the rest of what your tier brings. Each month's invoice is in our client portal, where you can save a card so it's paid by itself.</p>",
+            "body": "<p>Hi [First Name],</p><p>Thank you for sponsoring ITFlow. We've received your payment, and you're officially a <strong>[Tier]</strong> as of today. Sponsors like you are what keep ITFlow free and open source, and we really appreciate it.</p><p>We'll follow up shortly with everything that comes with your tier. You'll find each month's invoice in our client portal, and if you save a card there, it's paid automatically.</p>",
             "categories": [
                 {
                     "name": "Onboard Sponsor",
@@ -143,7 +143,7 @@
         },
         {
             "name": "Sponsor: You're live",
-            "body": "<p>Hi [First Name],</p><p>Your sponsorship is live - thank you again. Here's what's in place:</p><ul><li>[Shown as] on itflow.org, linking to [Website]</li><li>The heart next to [Forum users] on the forum</li><li>Your white-label key, sent separately</li></ul><p>We're resolving this ticket now - reply any time.</p>",
+            "body": "<p>Hi [First Name],</p><p>Everything is in place and your sponsorship is live. Here's what we've set up:</p><ul><li>[Shown as] on itflow.org, linking to [Website]</li><li>The sponsor heart next to [Forum users] on the forum</li><li>Your white-label key, sent in an earlier email</li></ul><p>Thank you again for supporting ITFlow. We'll close out this ticket now, but you're welcome to reply any time.</p>",
             "categories": [
                 {
                     "name": "Onboard Sponsor",
@@ -158,7 +158,7 @@
         },
         {
             "name": "Sponsor: Your white-label key",
-            "body": "<p>Hi [First Name],</p><p>Here is your white-label key:</p><p><strong>[White-label key]</strong></p><p>In your ITFlow, paste it into <strong>Admin &gt; Settings &gt; Modules</strong>, White-label key, and save - \"Powered by ITFlow\" comes off your client portal. It's good for a year, and we send you a new one for as long as you sponsor.</p>",
+            "body": "<p>Hi [First Name],</p><p>Here's your white-label key:</p><p><strong>[White-label key]</strong></p><p>To use it, open <strong>Admin &gt; Settings &gt; Company Details</strong> in your ITFlow, go to the <strong>Branding</strong> tab, paste the key into <strong>White-label key</strong> and save. On versions before 26.12.7, the field is under Admin &gt; Settings &gt; Modules instead.</p><p>That takes \"Powered by ITFlow\" off your sign-in page, client portal, shared links and client exports. The key is valid for one year, and we'll send you a new one each year for as long as you sponsor.</p>",
             "categories": [
                 {
                     "name": "Onboard Sponsor",
@@ -179,7 +179,7 @@
         },
         {
             "name": "Hosting: Agents changed",
-            "body": "<p>Hi [First Name],</p><p>Done - your ITFlow at <strong>[Hostname]</strong> now has <strong>[Agents]</strong> agent seats. Your monthly invoice comes to [Monthly] from the next one on.</p><p>Clients and their portal contacts are still free. Anything else, just reply here.</p>",
+            "body": "<p>Hi [First Name],</p><p>All done. Your ITFlow at <strong>[Hostname]</strong> now has <strong>[Agents]</strong> agent seats, and your monthly invoice will be [Monthly] starting with the next one.</p><p>As always, clients and their portal contacts are free and don't count toward your seats. If you need anything else, just reply to this email.</p>",
             "categories": [
                 {
                     "name": "Hosting",
@@ -194,7 +194,7 @@
         },
         {
             "name": "Hosting: Invoice overdue",
-            "body": "<p>Hi [First Name],</p><p>Invoice <strong>[Invoice]</strong> for your hosted ITFlow at [Hostname] is overdue. You can pay it from the invoice email, or in our client portal, where you can also save a card so the months ahead are paid by themselves.</p><p>If it is still unpaid on <strong>[Suspend on]</strong>, your ITFlow is suspended until it is paid. Nothing in it is deleted, and paying brings it straight back. If something's wrong with the invoice, reply here and we'll sort it out.</p>",
+            "body": "<p>Hi [First Name],</p><p>This is a friendly reminder that invoice <strong>[Invoice]</strong> for your hosted ITFlow at [Hostname] is overdue. You can pay it from the link in the invoice email or in our client portal. If you save a card there, future invoices are paid automatically.</p><p>If it's still unpaid on <strong>[Suspend on]</strong>, we'll need to suspend your ITFlow until it's paid. Nothing would be deleted, and we'd turn it back on as soon as your payment comes through.</p><p>If something doesn't look right on the invoice, just reply to this email and we'll sort it out.</p>",
             "categories": [
                 {
                     "name": "Hosting",
@@ -209,7 +209,7 @@
         },
         {
             "name": "Hosting: Suspended",
-            "body": "<p>Hi [First Name],</p><p>Your ITFlow at <strong>[Hostname]</strong> is suspended, because invoice <strong>[Invoice]</strong> is more than 14 days overdue. Nothing in it has been deleted, and it is still backed up every night.</p><p>Pay it from the invoice email or in our client portal, and we turn it straight back on. Reply here if you'd like to talk it over.</p>",
+            "body": "<p>Hi [First Name],</p><p>We've had to suspend your ITFlow at <strong>[Hostname]</strong> because invoice <strong>[Invoice]</strong> is more than 14 days overdue. Your data is safe. Nothing has been deleted, and it's still backed up every night.</p><p>To get going again, pay the invoice from the link in the invoice email or in our client portal, and we'll turn your ITFlow back on right away. If you'd like to talk it through first, just reply to this email.</p>",
             "categories": [
                 {
                     "name": "Hosting",
@@ -224,7 +224,7 @@
         },
         {
             "name": "Hosting: Back on",
-            "body": "<p>Hi [First Name],</p><p>Thank you - your payment is in, and your ITFlow at <strong>[Hostname]</strong> is back on. Everyone can sign in again as before.</p>",
+            "body": "<p>Hi [First Name],</p><p>Thanks, we've received your payment, and your ITFlow at <strong>[Hostname]</strong> is back up and running. Everyone can sign in again just like before.</p>",
             "categories": [
                 {
                     "name": "Hosting",
@@ -239,7 +239,7 @@
         },
         {
             "name": "Hosting: Cancellation confirmed",
-            "body": "<p>Hi [First Name],</p><p>We're sorry to see you go. Your hosted ITFlow at <strong>[Hostname]</strong> is cancelled, and there won't be another invoice for it.</p><ul><li>It keeps working as it does now until <strong>[Ends on]</strong>, the end of the month you've paid for.</li><li>Then it is read-only until <strong>[Removed on]</strong>: everyone can still sign in, look, export and download, but nothing can be changed.</li><li>On [Removed on] we delete it and its backups for good.</li></ul><p>To keep your data, download a backup before then. In your ITFlow, open <strong>Admin &gt; Backup</strong>, click Download beside the latest Full Backup, and copy the <strong>Encryption key</strong> on the same page - a backup can't be restored without its key. Since ITFlow is open source, you can restore it on your own server whenever you like. Or ask here, and we'll send you one.</p><p>If there's anything we could have done better, we'd like to hear it.</p>",
+            "body": "<p>Hi [First Name],</p><p>We're sorry to see you go. Your hosted ITFlow at <strong>[Hostname]</strong> is now cancelled, and you won't receive any more invoices for it. Here's what happens next:</p><ul><li>Until <strong>[Ends on]</strong>, the end of the month you've paid for, everything keeps working as it does today.</li><li>From then until <strong>[Removed on]</strong>, it's read-only. Everyone can still sign in, view, export and download, but nothing can be changed.</li><li>On [Removed on], we permanently delete it along with its backups.</li></ul><p>To keep your data, please download a backup before then. In your ITFlow, open <strong>Admin &gt; Backup</strong>, click <strong>Download</strong> next to the latest Full Backup, and copy the <strong>Encryption key</strong> shown on the same page. You'll need that key to restore the backup. Because ITFlow is open source, you can restore it on your own server whenever you like. If you'd rather we send you a backup, just ask.</p><p>If there's anything we could have done better, we'd really like to hear it.</p>",
             "categories": [
                 {
                     "name": "Hosting",
@@ -254,7 +254,7 @@
         },
         {
             "name": "Hosting: Your final backup",
-            "body": "<p>Hi [First Name],</p><p>Here is the final backup of your ITFlow at [Hostname]: [Backup link]</p><p>It is encrypted. Its key is on your ITFlow's <strong>Admin &gt; Backup</strong> page, under Encryption key, until [Removed on] - keep a copy with the backup, as it can't be restored without it. To bring it back on your own server, install ITFlow there and use Restore on its Backup page, or <code>php scripts/restore_cli.php</code> for a large one.</p>",
+            "body": "<p>Hi [First Name],</p><p>Here's the final backup of your ITFlow at [Hostname]:</p><p>[Backup link]</p><p>The backup is encrypted, so you'll need its key to restore it. Until [Removed on], you can find the key in your ITFlow under <strong>Admin &gt; Backup</strong>, shown as <strong>Encryption key</strong>. Please save a copy of it alongside the backup.</p><p>To restore it on your own server, install ITFlow there and use <strong>Restore</strong> on its Backup page. For a large backup, running <code>php scripts/restore_cli.php</code> from the command line works better.</p>",
             "categories": [
                 {
                     "name": "Hosting",
@@ -269,7 +269,7 @@
         },
         {
             "name": "Hosting: Removed",
-            "body": "<p>Hi [First Name],</p><p>As planned, your ITFlow at [Hostname] and its backups have now been deleted from our servers.</p><p>Thank you for hosting with us - if you ever come back, we'd be glad to have you.</p>",
+            "body": "<p>Hi [First Name],</p><p>As planned, we've now permanently deleted your ITFlow at [Hostname] and all of its backups from our servers.</p><p>Thank you for hosting with us. If you ever decide to come back, we'd be glad to have you.</p>",
             "categories": [
                 {
                     "name": "Hosting",
@@ -284,7 +284,7 @@
         },
         {
             "name": "Hosting: Send us your backup",
-            "body": "<p>Hi [First Name],</p><p>To move your ITFlow over to <strong>[Hostname]</strong>, we need a backup of it and its key. When you're ready to move:</p><ol><li>In your ITFlow, open <strong>Admin &gt; Backup</strong> and click <strong>Back Up Now</strong>. Once the Full Backup is made, Download it.</li><li>Straight after, turn off your ITFlow's cron job, so it stops collecting ticket email and sending invoices - mail waits in the mailbox for your new one.</li><li>Copy the <strong>Encryption key</strong> on the Backup page.</li></ol><p>Send us the backup through a link - it is usually too big to attach - and the key in a separate reply. Everything comes across: your clients, tickets, documents, users and their passwords, and your mail settings. Anything added to the old one after the backup doesn't, so leave it be once it's made.</p><p>If your ITFlow has no Back Up Now, update it first.</p>",
+            "body": "<p>Hi [First Name],</p><p>To move your ITFlow over to <strong>[Hostname]</strong>, we'll need a backup of your current one along with its encryption key. Whenever you're ready to make the move:</p><ol><li>In your ITFlow, open <strong>Admin &gt; Backup</strong> and click <strong>Back Up Now</strong>. When the Full Backup is ready, click <strong>Download</strong>.</li><li>Right after that, turn off your ITFlow's cron job. That stops it collecting ticket email and sending invoices during the move. Any new email simply waits in your mailbox until the new ITFlow picks it up.</li><li>Copy the <strong>Encryption key</strong> from the Backup page.</li></ol><p>Then send us a link to download the backup, since it's usually too big to attach, and send the key in a separate reply.</p><p>Everything comes across with it: your clients, tickets, documents, users and their passwords, and your mail settings. Anything added to the old one after the backup won't be included, so it's best to stop using it once the backup is made.</p><p>If you don't see Back Up Now, your ITFlow needs to be updated first.</p>",
             "categories": [
                 {
                     "name": "Hosting",
@@ -299,7 +299,7 @@
         },
         {
             "name": "Hosting: You're moved in",
-            "body": "<p>Hi [First Name],</p><p>Your ITFlow is moved in and running at <strong>https://[Hostname]</strong>. Sign in with your usual email and password - everything is as you left it. From here we keep it updated and backed up, with your [Agents] agent seats.</p><ul><li>Leave your old ITFlow's cron job off for good, so the two don't both collect your ticket email. Once you're happy, you can take the old one down.</li><li>If your mail or your agents' sign-in goes through Microsoft 365 or Google, add https://[Hostname] to that app's redirect addresses in Microsoft's or Google's settings.</li><li>If the address has changed, let your team and clients know.</li></ul>",
+            "body": "<p>Hi [First Name],</p><p>You're all moved in. Your ITFlow is up and running at <strong>https://[Hostname]</strong>, with everything just as you left it. Sign in with your usual email and password.</p><p>From here on, we'll keep it updated and backed up, and you have [Agents] agent seats. There are a few things to take care of on your side:</p><ul><li>Leave the cron job on your old ITFlow turned off for good, so the two don't both collect your ticket email. Once you're happy with the new one, you can shut the old one down.</li><li>If your mail or your agents' sign-in goes through Microsoft 365 or Google, add https://[Hostname] to the redirect addresses for that app in your Microsoft or Google settings.</li><li>If your address has changed, let your team and clients know.</li></ul>",
             "categories": [
                 {
                     "name": "Hosting",
@@ -314,7 +314,7 @@
         },
         {
             "name": "Hosting: New address is live",
-            "body": "<p>Hi [First Name],</p><p>Your ITFlow is now at <strong>https://[Hostname]</strong>. The old address, [Old hostname], keeps working for a month for the links in emails already sent, then it is switched off.</p><ul><li>Update your bookmarks, and let your team and clients know.</li><li>If your mail or your agents' sign-in goes through Microsoft 365 or Google, add https://[Hostname] to that app's redirect addresses in Microsoft's or Google's settings.</li></ul>",
+            "body": "<p>Hi [First Name],</p><p>Your ITFlow is now live at <strong>https://[Hostname]</strong>. The old address, [Old hostname], will keep working for another month so the links in emails you've already sent still work. After that, we'll switch it off.</p><p>Two things to take care of on your side:</p><ul><li>Update your bookmarks, and let your team and clients know about the new address.</li><li>If your mail or your agents' sign-in goes through Microsoft 365 or Google, add https://[Hostname] to the redirect addresses for that app in your Microsoft or Google settings.</li></ul>",
             "categories": [
                 {
                     "name": "Hosting",
@@ -329,7 +329,7 @@
         },
         {
             "name": "Hosting: Before we restore",
-            "body": "<p>Hi [First Name],</p><p>We can put your ITFlow at [Hostname] back to its backup from <strong>[Restore from]</strong>. Before we do, please reply to confirm:</p><ul><li>Everything added or changed after that backup is lost - tickets, replies, invoices, payments, documents and the rest.</li><li>Nobody can use it for the few minutes it takes.</li></ul><p>We keep a backup of how it is now, in case anything from after that needs looking up. If you'd rather do it yourself, it is in <strong>Admin &gt; Backup</strong> - Restore beside that backup.</p>",
+            "body": "<p>Hi [First Name],</p><p>We can restore your ITFlow at [Hostname] to its backup from <strong>[Restore from]</strong>. Before we do, please reply to confirm you're OK with the following:</p><ul><li>Everything added or changed after that backup will be lost, including tickets, replies, invoices, payments and documents.</li><li>Your ITFlow will be unavailable for a few minutes while we restore it.</li></ul><p>We'll take a fresh backup first, so anything from after [Restore from] can still be looked up if you need it later. If you'd rather do the restore yourself, open <strong>Admin &gt; Backup</strong> and click <strong>Restore</strong> next to that backup.</p>",
             "categories": [
                 {
                     "name": "Hosting",
@@ -344,7 +344,7 @@
         },
         {
             "name": "Hosting: Restore done",
-            "body": "<p>Hi [First Name],</p><p>Done - your ITFlow at [Hostname] is back to its backup from <strong>[Restore from]</strong>, and everyone can sign in again. We've kept a backup of how it was just before, if anything from after that needs looking up.</p>",
+            "body": "<p>Hi [First Name],</p><p>All done. Your ITFlow at [Hostname] has been restored to its backup from <strong>[Restore from]</strong>, and everyone can sign in again.</p><p>We kept a backup of how things were just before the restore. If you need anything from after that date, let us know and we'll look it up.</p>",
             "categories": [
                 {
                     "name": "Hosting",
@@ -359,7 +359,7 @@
         },
         {
             "name": "Hosting: Set up your mail",
-            "body": "<p>Hi [First Name],</p><p>Your ITFlow sends and receives email through your own mail server - we don't send it for you, so nothing goes out (invites, ticket emails, invoices) until it is set up.</p><p>In <strong>Admin &gt; Mail</strong>, set up sending, and receiving if you want email to become tickets, with your mail server, Microsoft 365 or Google. The steps are at https://docs.itflow.org/admin/mail</p><p>Once it is saved, <strong>Send a test</strong> on the same page shows whether it works. If it doesn't, reply with what it says and we'll take a look.</p>",
+            "body": "<p>Hi [First Name],</p><p>Your ITFlow sends and receives email through your own mail server. We don't send email on your behalf, so until that's set up nothing goes out: no invites, no ticket emails and no invoices.</p><p>To set it up, open <strong>Admin &gt; Settings &gt; Mail</strong> and connect sending with your mail server, Microsoft 365 or Google. Connect receiving too if you'd like incoming emails to become tickets. Our guide has the steps: https://docs.itflow.org/admin/mail</p><p>Once it's saved, click <strong>Send a test</strong> on the same page to check that it works. If the test fails, reply with the message it shows and we'll take a look.</p>",
             "categories": [
                 {
                     "name": "Hosting",
@@ -374,7 +374,7 @@
         },
         {
             "name": "Hosting: Not part of hosting",
-            "body": "<p>Hi [First Name],</p><p>Thanks for asking. That would be a change to how ITFlow itself works, and custom changes aren't part of hosting - your ITFlow runs the same release as everyone else's, so it can always be updated safely.</p><p>If it would help other ITFlow users too, please post it as a feature request on the forum at https://forum.itflow.org - that's where new features are talked through and picked up.</p>",
+            "body": "<p>Hi [First Name],</p><p>Thanks for asking. What you're describing would mean changing how ITFlow itself works, and custom changes aren't something we offer as part of hosting. Every hosted ITFlow runs the same release as everyone else's, which is what lets us keep yours updated safely.</p><p>If you think other ITFlow users would benefit from it too, please post it as a feature request on the forum at https://forum.itflow.org. That's where new features get discussed and picked up.</p>",
             "categories": [
                 {
                     "name": "Hosting",
@@ -389,7 +389,7 @@
         },
         {
             "name": "Sponsor: Tier changed",
-            "body": "<p>Hi [First Name],</p><p>Done - you're now a <strong>[Tier]</strong>, at [Monthly] a month from your next invoice. Thank you!</p><p>[What changes]</p>",
+            "body": "<p>Hi [First Name],</p><p>All set. You're now a <strong>[Tier]</strong>, and your sponsorship will be [Monthly] a month starting with your next invoice.</p><p>[What changes]</p><p>Thank you for your continued support of ITFlow.</p>",
             "categories": [
                 {
                     "name": "Sponsorship",
@@ -404,7 +404,7 @@
         },
         {
             "name": "Sponsor: Thank you for sponsoring",
-            "body": "<p>Hi [First Name],</p><p>Thank you for sponsoring ITFlow - it has made a real difference. Your sponsorship ends on <strong>[Ends on]</strong>, and there won't be another invoice for it.</p><p>Everything in your tier carries on until then. After that your name or logo comes off itflow.org and the heart comes off the forum. A white-label key you have keeps working until it runs out.</p><p>If there's anything we could have done better, we'd like to hear it - and you're welcome back any time.</p>",
+            "body": "<p>Hi [First Name],</p><p>Thank you for sponsoring ITFlow. Your support has made a real difference to the project.</p><p>Your sponsorship will end on <strong>[Ends on]</strong>, and you won't receive any more invoices for it. Everything in your tier stays in place until then. After that, we'll take your name or logo off itflow.org and remove the sponsor heart on the forum. If you have a white-label key, it keeps working until it expires.</p><p>If there's anything we could have done better, we'd like to hear it. And you're welcome back any time.</p>",
             "categories": [
                 {
                     "name": "Sponsorship",
@@ -419,7 +419,7 @@
         },
         {
             "name": "Sponsor: Your new white-label key",
-            "body": "<p>Hi [First Name],</p><p>Thank you for another year of sponsoring ITFlow. Here is your new white-label key:</p><p><strong>[White-label key]</strong></p><p>In your ITFlow, paste it into <strong>Admin &gt; Settings &gt; Modules</strong>, White-label key, and save, before your current one runs out. It is good for a year.</p>",
+            "body": "<p>Hi [First Name],</p><p>Thank you for another year of sponsoring ITFlow. Here's your new white-label key:</p><p><strong>[White-label key]</strong></p><p>Before your current key expires, open <strong>Admin &gt; Settings &gt; Company Details</strong> in your ITFlow, go to the <strong>Branding</strong> tab, paste the new key into <strong>White-label key</strong> and save. On versions before 26.12.7, the field is under Admin &gt; Settings &gt; Modules instead.</p><p>The new key is valid for another year.</p>",
             "categories": [
                 {
                     "name": "Sponsorship",
@@ -434,7 +434,7 @@
         },
         {
             "name": "Sponsor: Invoice overdue",
-            "body": "<p>Hi [First Name],</p><p>Invoice <strong>[Invoice]</strong> for your ITFlow sponsorship is overdue. You can pay it from the invoice email, or in our client portal, where you can save a card so it is paid by itself each month.</p><p>If it is still unpaid on <strong>[Comes off on]</strong>, your name or logo comes off itflow.org until it is. If you'd rather change your tier or stop sponsoring, just reply here.</p>",
+            "body": "<p>Hi [First Name],</p><p>This is a friendly reminder that invoice <strong>[Invoice]</strong> for your ITFlow sponsorship is overdue. You can pay it from the link in the invoice email or in our client portal. If you save a card there, it's paid automatically each month.</p><p>If it's still unpaid on <strong>[Comes off on]</strong>, we'll take your name or logo off itflow.org until it's paid. If you'd rather change your tier or stop sponsoring, that's no problem. Just reply to this email and let us know.</p>",
             "categories": [
                 {
                     "name": "Sponsorship",
@@ -449,7 +449,7 @@
         },
         {
             "name": "Sponsor: Back on itflow.org",
-            "body": "<p>Hi [First Name],</p><p>Thank you - your payment is in, and [Shown as] is back on itflow.org.</p>",
+            "body": "<p>Hi [First Name],</p><p>Thanks, we've received your payment, and [Shown as] is back on itflow.org. We appreciate your support.</p>",
             "categories": [
                 {
                     "name": "Sponsorship",
@@ -464,7 +464,7 @@
         },
         {
             "name": "Sponsor: Meeting invitation",
-            "body": "<p>Hi [First Name],</p><p>As a Premier Sponsor, you're invited to our next online meeting:</p><ul><li>When: <strong>[Meeting date and time]</strong></li><li>Where: [Meeting link]</li></ul><p>We'll go over what's new in ITFlow, what's coming next and anything you'd like to raise - reply with any topics you want covered.</p>",
+            "body": "<p>Hi [First Name],</p><p>As a Premier Sponsor, you're invited to our next online meeting:</p><ul><li>When: <strong>[Meeting date and time]</strong></li><li>Where: [Meeting link]</li></ul><p>We'll go over what's new in ITFlow and what's coming next, and there'll be time for anything you'd like to bring up. If there's a topic you'd like us to cover, reply to this email and we'll add it to the agenda.</p><p>We hope you can make it.</p>",
             "categories": [
                 {
                     "name": "Sponsorship",
@@ -490,7 +490,7 @@
             "reply_type": "email",
             "status": "On Hold",
             "minutes": 0,
-            "body": "<p>Hi [First Name],</p><p>Thank you for signing up for hosted ITFlow. Here is what we have:</p><ul><li>Address: <strong>[Hostname]</strong></li><li>Agents: [Agents]</li><li>Region: [Region]</li><li>Each month: [Monthly]</li></ul><p>Your first invoice is on its way by email. Once it's paid, we set up your ITFlow - usually the same business day - and send your invite to sign in here. If anything above needs changing, just reply.</p><p>You'll also get an invitation to our client portal. Each month's invoice is there, and you can save a card so it's paid by itself.</p>"
+            "body": "<p>Hi [First Name],</p><p>Thank you for signing up for hosted ITFlow. Here's what we have for you:</p><ul><li>Address: <strong>[Hostname]</strong></li><li>Agents: [Agents]</li><li>Region: [Region]</li><li>Monthly price: [Monthly]</li></ul><p>Your first invoice is on its way by email. Once it's paid, we'll set up your ITFlow, usually the same business day, and send you an invite to sign in. If anything above needs changing, just reply to this email before you pay.</p><p>You'll also get an invitation to our client portal. That's where you'll find each month's invoice, and if you save a card there, it's paid automatically.</p>"
         },
         {
             "name": "Sponsor: Welcome, invoice on its way",
@@ -505,7 +505,7 @@
             "reply_type": "email",
             "status": "On Hold",
             "minutes": 0,
-            "body": "<p>Hi [First Name],</p><p>Thank you for signing up to sponsor ITFlow as a <strong>[Tier]</strong>. Sponsors are what keep ITFlow free and open source.</p><p>Your first invoice, for [Monthly], is on its way by email. Once it's paid, your sponsorship starts, and we'll be in touch here about the rest of what your tier brings.</p><p>You'll also get an invitation to our client portal. Each month's invoice is there, and you can save a card so it's paid by itself.</p>"
+            "body": "<p>Hi [First Name],</p><p>Thank you for signing up to sponsor ITFlow as a <strong>[Tier]</strong>. Sponsors like you are what keep ITFlow free and open source, and it means a lot to us.</p><p>Your first invoice, for [Monthly], is on its way by email. Once it's paid, your sponsorship starts and we'll follow up with everything that comes with your tier.</p><p>You'll also get an invitation to our client portal. That's where you'll find each month's invoice, and if you save a card there, it's paid automatically.</p>"
         }
     ]
 }
