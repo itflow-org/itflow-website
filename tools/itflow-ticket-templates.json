@@ -5,7 +5,7 @@
     "templates": [
         {
             "name": "Hosted ITFlow - new instance",
-            "description": "A hosted ITFlow sign-up from itflow.org, from its first invoice being paid to handing it over. The website raises it On Hold, waiting on that invoice, with the fill-ins answered.",
+            "description": "A hosted ITFlow sign-up from itflow.org, from its first invoice being paid to handing it over. The website raises it On Hold, waiting on that invoice, with the fill-ins answered. From a sign-up that only came by email: make the company a lead with its address and primary contact, then raise this on it with Came in: Email.",
             "subject": "Hosted ITFlow: [Client] - [Hostname]",
             "details": "<p>Hosted ITFlow for [Client] at <strong>[Hostname]</strong> - [Agents] agents in [Region], [Monthly] a month. Time zone [Time zone].</p>",
             "category": {
@@ -20,14 +20,65 @@
             "tags": [],
             "tasks": [
                 {
+                    "name": "From the email: [Client] made a lead (Clients > New Client, Lead on), with its address and [Contact] as primary contact",
+                    "estimate": 5,
+                    "when": {
+                        "fill_in": "Came in",
+                        "value": "Email"
+                    }
+                },
+                {
+                    "name": "Contacts: the billing and technical contacts from the email, with Billing and Technical ticked - or tick them on [Contact] when it is the same person",
+                    "estimate": 5,
+                    "when": {
+                        "fill_in": "Came in",
+                        "value": "Email"
+                    }
+                },
+                {
+                    "name": "Recurring invoice: Monthly from today - Hosted ITFlow, and Extra agent for each agent past the ones it includes, so it comes to [Monthly] - then Invoice Now",
+                    "estimate": 5,
+                    "when": {
+                        "fill_in": "Came in",
+                        "value": "Email"
+                    }
+                },
+                {
+                    "name": "Contacts > Invite People: the contacts from the email, so they can pay and save a card in the client portal",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Came in",
+                        "value": "Email"
+                    }
+                },
+                {
                     "name": "Check the details - reply with Hosting: Confirm the details if anything needs changing",
                     "estimate": 5,
                     "when": null
                 },
                 {
+                    "name": "Welcome them - canned response Hosting: Welcome, invoice on its way - and put this On Hold",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Came in",
+                        "value": "Email"
+                    }
+                },
+                {
                     "name": "First invoice paid - the ticket comes off hold by itself, with a note",
                     "estimate": 0,
-                    "when": null
+                    "when": {
+                        "fill_in": "Came in",
+                        "value": "Website"
+                    }
+                },
+                {
+                    "name": "First invoice paid: take this off hold - the lead becomes a client by itself",
+                    "estimate": 1,
+                    "when": {
+                        "fill_in": "Came in",
+                        "value": "Email"
+                    }
                 },
                 {
                     "name": "Tell them it's under way - canned response Hosting: Payment received",
@@ -172,13 +223,24 @@
                     "required": false,
                     "client": true,
                     "help": "From their browser - America/New_York"
+                },
+                {
+                    "name": "Came in",
+                    "type": "list",
+                    "options": [
+                        "Website",
+                        "Email"
+                    ],
+                    "required": false,
+                    "client": false,
+                    "help": "Website: the site made the lead, contacts, invoices and invites. Email: only the email came - those come first, by hand."
                 }
             ],
             "portal": null
         },
         {
             "name": "Sponsorship - new sponsor",
-            "description": "A sponsorship from itflow.org, from its first invoice being paid to their perks being live. The website raises it On Hold, waiting on that invoice, with the fill-ins answered.",
+            "description": "A sponsorship from itflow.org, from its first invoice being paid to their perks being live. The website raises it On Hold, waiting on that invoice, with the fill-ins answered. From a sign-up that only came by email: make the company a lead with its address and primary contact, then raise this on it with Came in: Email.",
             "subject": "Sponsorship: [Client] - [Tier]",
             "details": "<p>[Client] sponsors ITFlow as a <strong>[Tier]</strong>, [Monthly] a month - shown as [Shown as].</p>",
             "category": {
@@ -193,9 +255,60 @@
             "tags": [],
             "tasks": [
                 {
+                    "name": "From the email: [Client] made a lead (Clients > New Client, Lead on), with its address and [Contact] as primary contact",
+                    "estimate": 5,
+                    "when": {
+                        "fill_in": "Came in",
+                        "value": "Email"
+                    }
+                },
+                {
+                    "name": "Contacts: the billing contact from the email, with Billing ticked - or tick it on [Contact] when it is the same person",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Came in",
+                        "value": "Email"
+                    }
+                },
+                {
+                    "name": "Recurring invoice: Monthly from today - [Tier] at [Monthly] - then Invoice Now",
+                    "estimate": 5,
+                    "when": {
+                        "fill_in": "Came in",
+                        "value": "Email"
+                    }
+                },
+                {
+                    "name": "Contacts > Invite People: the contacts from the email, so they can pay and save a card in the client portal",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Came in",
+                        "value": "Email"
+                    }
+                },
+                {
+                    "name": "Welcome them - canned response Sponsor: Welcome, invoice on its way - and put this On Hold",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Came in",
+                        "value": "Email"
+                    }
+                },
+                {
                     "name": "First invoice paid - the ticket comes off hold by itself, with a note",
                     "estimate": 0,
-                    "when": null
+                    "when": {
+                        "fill_in": "Came in",
+                        "value": "Website"
+                    }
+                },
+                {
+                    "name": "First invoice paid: take this off hold - the lead becomes a client by itself",
+                    "estimate": 1,
+                    "when": {
+                        "fill_in": "Came in",
+                        "value": "Email"
+                    }
                 },
                 {
                     "name": "Thank [Contact] - canned response Sponsor: Thank you",
@@ -240,6 +353,14 @@
                     "when": null
                 },
                 {
+                    "name": "Add [Contact] to the Premier Sponsor meetings list",
+                    "estimate": 2,
+                    "when": {
+                        "fill_in": "Tier",
+                        "value": "Premier Sponsor"
+                    }
+                },
+                {
                     "name": "Wrap up - canned response Sponsor: You're live",
                     "estimate": 2,
                     "when": null
@@ -248,8 +369,12 @@
             "fill_ins": [
                 {
                     "name": "Tier",
-                    "type": "text",
-                    "options": [],
+                    "type": "list",
+                    "options": [
+                        "Supporter",
+                        "Sponsor",
+                        "Premier Sponsor"
+                    ],
                     "required": true,
                     "client": true,
                     "help": "Supporter, Sponsor or Premier Sponsor"
@@ -309,6 +434,17 @@
                     "required": false,
                     "client": false,
                     "help": "Yes: their tier shows a logo on itflow.org"
+                },
+                {
+                    "name": "Came in",
+                    "type": "list",
+                    "options": [
+                        "Website",
+                        "Email"
+                    ],
+                    "required": false,
+                    "client": false,
+                    "help": "Website: the site made the lead, contacts, invoices and invites. Email: only the email came - those come first, by hand."
                 }
             ],
             "portal": null

@@ -476,6 +476,36 @@
             "reply_type": "email",
             "status": null,
             "minutes": 0
+        },
+        {
+            "name": "Hosting: Welcome, invoice on its way",
+            "categories": [
+                {
+                    "name": "Onboard Hosting",
+                    "color": "#0d6efd",
+                    "icon": "fa-cloud",
+                    "description": "A new hosted ITFlow instance, from sign-up to handover"
+                }
+            ],
+            "reply_type": "email",
+            "status": "On Hold",
+            "minutes": 0,
+            "body": "<p>Hi [First Name],</p><p>Thank you for signing up for hosted ITFlow. Here is what we have:</p><ul><li>Address: <strong>[Hostname]</strong></li><li>Agents: [Agents]</li><li>Region: [Region]</li><li>Each month: [Monthly]</li></ul><p>Your first invoice is on its way by email. Once it's paid, we set up your ITFlow - usually the same business day - and send your invite to sign in here. If anything above needs changing, just reply.</p><p>You'll also get an invitation to our client portal. Each month's invoice is there, and you can save a card so it's paid by itself.</p>"
+        },
+        {
+            "name": "Sponsor: Welcome, invoice on its way",
+            "categories": [
+                {
+                    "name": "Onboard Sponsor",
+                    "color": "#d63384",
+                    "icon": "fa-hand-holding-heart",
+                    "description": "A new sponsor, from sign-up to their perks being live"
+                }
+            ],
+            "reply_type": "email",
+            "status": "On Hold",
+            "minutes": 0,
+            "body": "<p>Hi [First Name],</p><p>Thank you for signing up to sponsor ITFlow as a <strong>[Tier]</strong>. Sponsors are what keep ITFlow free and open source.</p><p>Your first invoice, for [Monthly], is on its way by email. Once it's paid, your sponsorship starts, and we'll be in touch here about the rest of what your tier brings.</p><p>You'll also get an invitation to our client portal. Each month's invoice is there, and you can save a card so it's paid by itself.</p>"
         }
     ]
 }

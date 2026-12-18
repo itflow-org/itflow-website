@@ -370,6 +370,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'Agents' => (string) $seats,
                     'Monthly' => money($hosting_total),
                     'Time zone' => $timezone,
+                    'Came in' => 'Website',
                 ],
             ];
             // Billed from its products: the instance, and each agent past those included
@@ -402,6 +403,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'Anonymous' => $sponsor_anonymous ? 'Yes' : 'No',
                     'White label' => tierHas($tier_key, 'whitelabel', $sponsor_tiers) ? 'Yes' : 'No',
                     'Logo' => !$sponsor_anonymous && sponsorShow(['tier' => $tier_key]) !== 'name' ? 'Yes' : 'No',
+                    'Came in' => 'Website',
                 ],
             ];
             // Billed from the tier's product - at the amount they chose, for a tier that lets them

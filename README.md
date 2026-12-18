@@ -95,7 +95,7 @@ It writes both widths into `assets/img/shots/` and trims the scrollbar off the e
 The form can put each sign-up into our ITFlow - as a ticket to work through, through ITFlow's API. Without it, every sign-up is emailed (see Mail). In that ITFlow:
 
 1. Make a role with **Modify** on **Clients** and on **Support**, an agent with that role for the website, and an API key for that agent in Admin > Users > API Keys.
-2. Import `tools/itflow-onboarding-ticket-templates.json` in Admin > Templates > Tickets and `tools/itflow-onboarding-canned-responses.json` in Admin > Templates > Canned Responses (each under the arrow beside its New button). They bring the **Onboard Hosting** and **Onboard Sponsor** ticket categories with them. Set who each template goes to - a file doesn't carry that.
+2. Import `tools/itflow-ticket-templates.json` in Admin > Templates > Tickets and `tools/itflow-canned-responses.json` in Admin > Templates > Canned Responses (each under the arrow beside its New button). They bring the **Onboard Hosting** and **Onboard Sponsor** ticket categories with them. Set who each template goes to - a file doesn't carry that. To bring in a newer copy of the files, import them again with "Replace it with the file's" - each template keeps its id, who it goes to and its tickets, and each canned response how often it has been used.
 3. Put the address, the key and the two templates' ids (the number in each template's address) into `config.local.php`:
 
 ```php
@@ -132,6 +132,27 @@ $signup['itflow_products'] = ['hosting' => 23, 'seat' => 24, 'supporter' => 25, 
 Once an invoice is paid in full - by card from its email or the portal, or a payment recorded by hand - ITFlow opens its ticket again with a note that it was paid and tells its agent, and the lead becomes a client. The work starts from there.
 
 The prices on this site then come from those products, kept for 10 minutes - change a price in ITFlow and the site follows. With a product left at `0`, that thing is not invoiced: its ticket opens as before, for you to invoice by hand.
+
+### Sign-ups that only come by email
+
+Without the API, or when it couldn't open a ticket, a sign-up only comes by email - nothing is in ITFlow yet. Make the company a lead (Clients > New Client, Lead on) with its address and primary contact from the email, then raise its ticket on it from the same template, with **Came in: Email**. Its first tasks are what the site would have done - the billing and technical contacts, the recurring invoice with Invoice Now, the portal invites - then a welcome saying the invoice is on its way (*Hosting: Welcome, invoice on its way*, *Sponsor: Welcome, invoice on its way*). Once the first invoice is paid, take the ticket off hold yourself - only a ticket the site opened is tied to its invoice - and the rest of its tasks are the same. The site answers **Came in: Website** on the ones it opens.
+
+### After sign-up
+
+The same files hold templates for what comes after onboarding, raised by hand from New Ticket on the customer's client, in the **Hosting** and **Sponsorship** categories they make. Each one's canned responses are offered on its tickets, and its tasks follow the Terms of Use: 14 days overdue, 30 days to removal, a new white-label key each year - change one of those in `terms.php` and change the templates and canned responses that say it too.
+
+| Template | For |
+|---|---|
+| Hosted ITFlow - change agents | More or fewer agents: the seat limit and the recurring invoice |
+| Hosted ITFlow - overdue | A reminder, suspending it at 14 days overdue, and turning it back on once paid |
+| Hosted ITFlow - cancellation | Running to the end of the paid month, read-only for 30 days to take a backup, then deleted |
+| Hosted ITFlow - move in | Someone who runs their own ITFlow: a new instance with their backup restored over it |
+| Hosted ITFlow - new address | Moving to their own domain or onto itflow.app, keeping the old address for a month |
+| Hosted ITFlow - restore a backup | Putting it back to a nightly backup when they ask us to |
+| Sponsorship - change tier | Up or down a tier: the invoice, the website, their logo, white-label key and meetings |
+| Sponsorship - ending | Their perks to the end of the paid month, then off the website and forum |
+| Sponsorship - white-label key renewal | A new key each year - a yearly recurring ticket for each sponsor with white label, set up from their onboarding ticket |
+| Sponsorship - overdue | A reminder, their name or logo off at 14 days overdue, and back once paid |
 
 
 ## Mail
@@ -205,4 +226,4 @@ require __DIR__ . '/includes/footer.php';
 | `libs/PHPMailer/` | PHPMailer 7.1.1 (LGPL 2.1) |
 | `tools/webp.py` | Turns new screenshots into the site's files |
 | `tools/og.html` | The source of the share picture, `assets/img/og.png` |
-| `tools/itflow-onboarding-*.json` | The onboarding ticket templates and canned responses to import into our ITFlow - see "Sign-ups as tickets in ITFlow" |
+| `tools/itflow-ticket-templates.json`, `tools/itflow-canned-responses.json` | The ticket templates and canned responses to import into our ITFlow - see "Sign-ups as tickets in ITFlow" and "After sign-up" |
