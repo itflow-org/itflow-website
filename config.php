@@ -214,6 +214,7 @@ $sponsors = [
     ['name' => 'Mountaineer IT',          'tier' => 'premier', 'logo' => 'assets/img/sponsors/mountaineerit.png', 'url' => 'https://mountaineerit.com',    'since' => '2025-12'],
     ['name' => 'DigiBandit',              'tier' => 'premier', 'logo' => 'assets/img/sponsors/digibandit.png',    'url' => 'https://dbits.ca',             'since' => '2025-05'],
     ['name' => 'F1 for Help',             'tier' => 'premier', 'logo' => 'assets/img/sponsors/f1forhelp.svg',     'url' => 'https://www.f1forhelp.net',    'since' => '2024-01'],
+    ['name' => 'NetBLOKS',                'tier' => 'premier', 'logo' => 'assets/img/sponsors/netbloks.png',      'logo_hover' => 'assets/img/sponsors/netbloks-color.png', 'url' => 'https://www.netbloks.de', 'since' => '2026-12'],
     ['name' => 'CompuMatter',             'url' => 'https://compumatter.com',        'since' => '2024-02'],
     ['name' => 'DINadmin ApS',            'url' => 'https://dinadmin.dk',            'since' => '2025-03'],
     ['name' => 'DataBit Solutions',       'url' => 'https://databitsolutions.com',   'since' => '2025-12'],
